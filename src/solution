@@ -1,0 +1,23 @@
+1. Async Storage vs  SecureStore
+  * AsyncStorage: It is key-value storage system and stores data in plain text format and not secure  and used for user preferences such as theme/settings etc. It stores data in local SQLite databases on androids whereas for iOS it stores on NSuserDefaults
+  * SecureStore: It store data in encrypted format and more secure and safe and can be used for sensitive data such as tokens, passwords etc. It stores data in iOS using keychain whereas for android it uses keystore.
+  * Auth tokens should never go in asyncstorgae because it stores data in plain text which makes tokens vulnerable to theft.
+
+--------------------------------------------------------------------------------------------------------------------------
+
+2. What to persist vs. not: Name three types of state that should NOT be persisted and explain why?
+* UI state: This state is temporary and relevant only during current session.eg:search input ,expand items.
+* Loading or status state: This state also should not be persisted because it can leads to incorrect UI like stuck loading states after app get restarted.
+* Error state: This state should not be persisted because showing old errors after reopening the app leads to poor user experince.
+--------------------------------------------------------------------------------------------------------------------------
+
+3.`partialize` in Zustand persist: Why exclude `status` and `error` from persistence? What would happen if you persisted them?
+* Status and error are not persisted because they are temporary states and it makes sense at the moment when an API call is happening. 
+* Persisting them leads to incorrect UI such as showing loading without any request, displaying outdated error messages after app restart. 
+-------------------------------------------------------------------------------------------------------------------------- 
+4.Derived state vs. stored state: Why is the sorted/filtered user list computed at read time instead of stored in the Zustand store?
+* The sorted/filtered user list is actually derived from existing state like users, favorites and searchQuery. Storing it would duplicate data and can go out of sync.Computing it at read time keeps a single source of thruth and ensures consistency.
+--------------------------------------------------------------------------------------------------------------------------
+5.API calls in stores vs. components: What problems did you have in Part 1 with fetch logic inside components? How does moving it to services + store actions help?
+* In my intial implementation, i handled API calls like fetching users and posts directly inside the component using useEffect and axios. This made the components responsible for UI, data fetching,loading, error handling, leadings to too many usestate variales and tightly coupled logic. i also stored derived state which increased complexity.
+* After moving Api logic to services and managing it through zustand store actions gave a single source of truth, cleaner components, and better scalability. 
